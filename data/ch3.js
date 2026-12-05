@@ -6,7 +6,33 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     title: '向量代数、平面与直线',
     summary: '数量积、向量积、混合积的几何意义，以及平面、直线方程的建立与位置关系。',
     exam: '直线与平面位置关系 4/21，平面方程 3/21，直线方程 3/21',
-    intro: '这一章是「几何版的计算题」，题量不大但几乎年年有一道填空或选择。核心只有一句话：<b>点 + 方向（法向）确定一切</b>。',
+    intro: `<div class="hook">
+<p class="hook-q"><span class="hook-tag">从哪来</span>空间里两样东西最要紧：<b>「有多斜」</b>和<b>「围出多大」</b>。前者是夹角，后者是面积。三个乘积正好各管一件事——数量积管夹角，向量积管面积，混合积管体积。</p>
+<figure class="fig">
+<svg viewBox="0 0 400 215" role="img" aria-label="数量积是投影，向量积是平行四边形面积">
+<g transform="translate(100,140)">
+<line class="ax" x1="-72" y1="0" x2="80" y2="0"/><line class="ax" x1="0" y1="-108" x2="0" y2="22"/>
+<line class="acc" x1="0" y1="0" x2="62" y2="-40"/><line class="warn" x1="0" y1="0" x2="72" y2="0"/>
+<line class="ink" x1="62" y1="-40" x2="62" y2="0" stroke-dasharray="4 3"/>
+<path class="ink" d="M 30 0 A 30 30 0 0 0 24 -19" fill="none" stroke-width="1.2"/>
+<text class="lbl-ink" x="66" y="-40">a</text><text class="lbl-ink" x="76" y="14">b</text>
+<text class="lbl" x="34" y="-8">θ</text>
+<text class="lbl" x="20" y="-60">|a|cosθ 是投影</text>
+</g>
+<g transform="translate(300,140)">
+<line class="ax" x1="-72" y1="0" x2="80" y2="0"/><line class="ax" x1="0" y1="-108" x2="0" y2="22"/>
+<polygon class="warn-fill" points="0,0 58,-16 74,-62 16,-46"/>
+<line class="warn" x1="0" y1="0" x2="58" y2="-16"/><line class="acc" x1="0" y1="0" x2="16" y2="-46"/>
+<line class="ink" x1="58" y1="-16" x2="74" y2="-62" stroke-dasharray="4 3"/>
+<line class="ink" x1="16" y1="-46" x2="74" y2="-62" stroke-dasharray="4 3"/>
+<text class="lbl-ink" x="62" y="-14">a</text><text class="lbl-ink" x="6" y="-50">b</text>
+<text class="lbl" x="-24" y="-70">|a×b| = 面积</text>
+</g>
+</svg>
+<figcaption>左：<span class="m">a·b = |a||b|cos θ</span>，本质是「<span class="m">a</span> 在 <span class="m">b</span> 上的投影乘以 <span class="m">|b|</span>」。垂直时投影为 0，所以 <span class="m">a·b = 0 ⟺ a ⊥ b</span>。右：<span class="m">|a×b|</span> 是以 <span class="m">a, b</span> 为邻边的平行四边形面积，方向由右手法则确定，所以 <span class="m">a×b</span> 同时垂直于 <span class="m">a</span> 和 <span class="m">b</span>——这正是<b>求平面法向量</b>的标准手段。</figcaption>
+</figure>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>点 + 方向（法向）确定一切。</b>平面要一个点加一个法向量，直线要一个点加一个方向向量。所以：求平面 → 先找法向量（常靠叉积）；求直线 → 先找方向向量；判垂直 → 点积为 0；判平行 → 叉积为 0。混合积 <span class="m">(a×b)·c</span> 则是平行六面体体积，为 0 就说明三向量共面。</p>
+</div>`,
     topics: [
       {
         id: '3-1',
@@ -60,7 +86,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <h4>由顶点算面积与高</h4>
 <p>三角形 <span class="m">ABC</span>：<span class="m">S = <span class="frac"><span class="num">1</span><span class="den">2</span></span>|<b>AB</b> × <b>AC</b>|</span>。边 <span class="m">AB</span> 上的高满足 <span class="m">S = <span class="frac"><span class="num">1</span><span class="den">2</span></span>|AB|·h</span>，所以</p>
 <div class="formula"><span class="m">h = <span class="frac"><span class="num">|<b>AB</b> × <b>AC</b>|</span><span class="den">|<b>AB</b>|</span></span></span></div>
-<p>2013–2014 卷的填空题正是：<span class="m">A(1,−1,2)、B(2,1,4)、C(0,1,3)</span>，算得 <span class="m"><b>AB</b>=(1,2,2)</span>、<span class="m"><b>AC</b>=(−1,2,1)</span>，叉乘 <span class="m">(−2,−3,4)</span>，模 <span class="m">√29</span>，除以 <span class="m">|<b>AB</b>|=3</span> 得 <span class="m">h = √29/3</span>。</p>
+<p><a class="qref"><span class="qref-y">2013–2014</span> 卷</a>的填空题正是：<span class="m">A(1,−1,2)、B(2,1,4)、C(0,1,3)</span>，算得 <span class="m"><b>AB</b>=(1,2,2)</span>、<span class="m"><b>AC</b>=(−1,2,1)</span>，叉乘 <span class="m">(−2,−3,4)</span>，模 <span class="m">√29</span>，除以 <span class="m">|<b>AB</b>|=3</span> 得 <span class="m">h = √29/3</span>。</p>
 <div class="warn"><b>两个必须记牢的区别</b>① <span class="m"><b>a</b>×<b>b</b> = −<b>b</b>×<b>a</b></span>（反交换），而 <span class="m"><b>a</b>·<b>b</b> = <b>b</b>·<b>a</b></span>；② <span class="m"><b>a</b>×<b>a</b> = <b>0</b></span>，而 <span class="m"><b>a</b>·<b>a</b> = |<b>a</b>|<sup>2</sup></span>。把叉乘写成点乘、或忘了叉乘的顺序，是最常见的计算失分。</div>
 <div class="tip"><b>算叉乘的小技巧</b>按第一行展开时，<span class="m"><b>j</b></span> 那一项前面是<strong>负号</strong>：<span class="m">(y<sub>1</sub>z<sub>2</sub>−z<sub>1</sub>y<sub>2</sub>)<b>i</b> − (x<sub>1</sub>z<sub>2</sub>−z<sub>1</sub>x<sub>2</sub>)<b>j</b> + (x<sub>1</sub>y<sub>2</sub>−y<sub>1</sub>x<sub>2</sub>)<b>k</b></span>。符号一丢，后面求法向量、求平面全错。</div>`
       },

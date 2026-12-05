@@ -6,7 +6,30 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     title: '向量组的线性相关性',
     summary: '线性表示、线性相关与无关、极大无关组、向量组的秩、基与坐标。',
     exam: '具体向量组的线性相关性 15/21，极大无关组 15/21',
-    intro: '这一章把「方程组有没有解」翻译成「向量能不能表示」，是全书的语言转换器。两个 15/21 的考点几乎每年必考，且都是大题。',
+    intro: `<div class="hook">
+<p class="hook-q"><span class="hook-tag">从哪来</span>解方程组时最常问的一句话是「这个方程组到底有几个解」。把每个方程看成一个约束，把解看成向量，问题就变成：<b>手上这几个向量，能不能凑出目标向量？凑法唯一吗？</b></p>
+<figure class="fig">
+<svg viewBox="0 0 400 210" role="img" aria-label="三个向量共面则线性相关，不共面则线性无关">
+<g transform="translate(105,150)">
+<line class="ax" x1="-70" y1="0" x2="70" y2="0"/><line class="ax" x1="0" y1="-120" x2="0" y2="20"/>
+<polygon class="warn-fill" points="-52,0 14,-8 52,-70 -14,-62"/>
+<line class="warn" x1="0" y1="0" x2="58" y2="8"/><line class="acc" x1="0" y1="0" x2="10" y2="-58"/>
+<line class="ink" x1="0" y1="0" x2="44" y2="-44" stroke-dasharray="4 3"/>
+<text class="lbl" x="-56" y="-74">三者共面 → 相关</text>
+</g>
+<g transform="translate(300,150)">
+<line class="ax" x1="-70" y1="0" x2="70" y2="0"/><line class="ax" x1="0" y1="-120" x2="0" y2="20"/>
+<line class="acc" x1="0" y1="0" x2="58" y2="4"/>
+<line class="acc" x1="0" y1="0" x2="10" y2="-58"/>
+<line class="ink" x1="0" y1="0" x2="-30" y2="-46" stroke-dasharray="4 3"/>
+<polygon class="acc-fill" points="0,0 58,4 40,-46 -30,-46"/>
+<text class="lbl" x="-58" y="-74">不共面 → 无关</text>
+</g>
+</svg>
+<figcaption>三个向量<b>共面</b>（其中一个能被另外两个凑出来），就是<b>线性相关</b>；<b>不共面</b>（谁也凑不出谁），就是<b>线性无关</b>。判定的硬指标是行列式：三个 3 维向量组成的行列式为 0 ⟺ 共面 ⟺ 线性相关。</figcaption>
+</figure>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>线性相关 = 有冗余，线性无关 = 每个都不可替代。</b>于是「极大无关组」就是「去掉所有冗余后剩下的那一组」，「秩」就是「真正有用的向量个数」。方程组的解也就清楚了：<span class="m">r(A) = r(A|b) = n</span> 唯一解，<span class="m">r(A) = r(A|b) &lt; n</span> 无穷多解，<span class="m">r(A) &lt; r(A|b)</span> 无解。</p>
+</div>`,
     topics: [
       {
         id: '4-1',
@@ -77,7 +100,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <h4>线性组合之间的相关性</h4>
 <p>设 <span class="m">β<sub>i</sub> = Σ<sub>j</sub> c<sub>ji</sub>α<sub>j</sub></span>，记系数矩阵 <span class="m">C = (c<sub>ji</sub>)</span>，则</p>
 <div class="formula left"><span class="m">β 组无关 ⟺ |C| ≠ 0（在 α 组无关的前提下）</span></div>
-<p>所以「判断 <span class="m">α<sub>1</sub>+α<sub>2</sub>, α<sub>2</sub>+α<sub>3</sub>, …, α<sub>s</sub>+α<sub>1</sub></span> 的相关性」只要算这个循环矩阵的行列式：<span class="m">s</span> 为奇数时行列式为 2、非零，无关；<span class="m">s</span> 为偶数时为 0，相关。这是 2020–2021 卷的 12 分大题。</p>
+<p>所以「判断 <span class="m">α<sub>1</sub>+α<sub>2</sub>, α<sub>2</sub>+α<sub>3</sub>, …, α<sub>s</sub>+α<sub>1</sub></span> 的相关性」只要算这个循环矩阵的行列式：<span class="m">s</span> 为奇数时行列式为 2、非零，无关；<span class="m">s</span> 为偶数时为 0，相关。这是 <a class="qref"><span class="qref-y">2020–2021</span> 卷</a>的 12 分大题。</p>
 <div class="warn"><b>行列式法的前提</b>只有当<strong>向量个数 = 维数</strong>时才能用行列式判相关。三个四维向量不能用三阶行列式，必须用秩。</div>`
       },
       {

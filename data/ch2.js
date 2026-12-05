@@ -6,7 +6,33 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     title: '矩阵',
     summary: '运算规则、方阵的幂、逆矩阵与伴随矩阵、矩阵方程、秩与初等变换。',
     exam: '矩阵方程 19/21，逆矩阵与伴随 15/21，乘积的秩 12/21',
-    intro: '这一章是全书工具库。真正决定分数的是三件事：<b>伴随矩阵那一串公式</b>、<b>矩阵方程的左乘右乘</b>、<b>秩的不等式</b>。',
+    intro: `<div class="hook">
+<p class="hook-q"><span class="hook-tag">从哪来</span>矩阵乘法的规则「行乘列相加」看起来毫无道理——为什么不是对应元素相乘？因为矩阵不是数表，它是<b>一个动作</b>：把向量搬到另一个地方。<span class="m">Ax</span> 的意思是「对 <span class="m">x</span> 做一次 <span class="m">A</span> 这个动作」。既然如此，<span class="m">AB</span> 就该读作「先做 <span class="m">B</span>，再做 <span class="m">A</span>」，因为 <span class="m">(AB)x = A(Bx)</span>。</p>
+<figure class="fig">
+<svg viewBox="0 0 400 215" role="img" aria-label="矩阵的列就是基向量被变换后的像">
+<g transform="translate(95,155)">
+<line class="grid" x1="-55" y1="0" x2="55" y2="0"/><line class="grid" x1="0" y1="-55" x2="0" y2="55"/>
+<rect class="acc-fill" x="0" y="-40" width="40" height="40"/>
+<rect class="acc" x="0" y="-40" width="40" height="40" fill="none"/>
+<line class="warn" x1="0" y1="0" x2="40" y2="0"/><line class="warn" x1="0" y1="0" x2="0" y2="-40"/>
+<text class="lbl-ink" x="44" y="4">e₁</text><text class="lbl-ink" x="-14" y="-44">e₂</text>
+<text class="lbl" x="-50" y="-58">单位正方形，面积 1</text>
+</g>
+<path class="ink" d="M 168 130 L 196 130" stroke-width="1.6"/><polygon points="200,130 192,126 192,134" fill="var(--ink)"/>
+<text class="lbl" x="168" y="118">A</text>
+<g transform="translate(295,155)">
+<line class="grid" x1="-70" y1="0" x2="70" y2="0"/><line class="grid" x1="0" y1="-90" x2="0" y2="45"/>
+<polygon class="acc-fill" points="0,0 44,-22 66,-66 22,-44"/>
+<polygon class="acc" points="0,0 44,-22 66,-66 22,-44" fill="none"/>
+<line class="warn" x1="0" y1="0" x2="44" y2="-22"/><line class="warn" x1="0" y1="0" x2="22" y2="-44"/>
+<text class="lbl-ink" x="48" y="-18">(2,1)</text><text class="lbl-ink" x="24" y="-48">(1,2)</text>
+<text class="lbl" x="-64" y="-78">面积 = |det A| = 3</text>
+</g>
+</svg>
+<figcaption>矩阵的两列，就是两个基向量被搬到了哪里：<span class="m">e<sub>1</sub> → (2,1)</span>，<span class="m">e<sub>2</sub> → (1,2)</span>。正方形被拉成平行四边形，面积从 1 变成 <span class="m">|det A| = 3</span>——行列式就是「面积放大率」。若 <span class="m">det A = 0</span>，面积被压成 0，整个平面塌成一条线，<span class="m">A</span> 就不可逆了。</figcaption>
+</figure>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>矩阵 = 动作，乘法 = 动作的复合，行列式 = 体积放大率。</b>顺着这三句话，本章的公式全都不是背的：<span class="m">(AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup></span>（倒着撤销）、<span class="m">A<sup>*</sup>A = |A|E</span>（伴随是"逆向动作"的原料）、秩 <span class="m">r(AB) ≤ min(r(A), r(B))</span>（复合之后维度只会更小）。</p>
+</div>`,
     topics: [
       {
         id: '2-1',
@@ -28,7 +54,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <h4>对称分解</h4>
 <p>任意方阵都能唯一写成「对称 + 反对称」：</p>
 <div class="formula"><span class="m">A = <span class="frac"><span class="num">A + A<sup>T</sup></span><span class="den">2</span></span> + <span class="frac"><span class="num">A − A<sup>T</sup></span><span class="den">2</span></span></span></div>
-<p>前一项满足 <span class="m">X<sup>T</sup> = X</span>，后一项满足 <span class="m">X<sup>T</sup> = −X</span>。2023–2024 卷就考了「已知 <span class="m">N = A + C</span>，<span class="m">A</span> 对称、<span class="m">C</span> 反对称，求 <span class="m">C</span>」，答案就是 <span class="m">(N − N<sup>T</sup>)/2</span>，逐个元素算即可。</p>
+<p>前一项满足 <span class="m">X<sup>T</sup> = X</span>，后一项满足 <span class="m">X<sup>T</sup> = −X</span>。<a class="qref"><span class="qref-y">2023–2024</span> 卷</a>就考了「已知 <span class="m">N = A + C</span>，<span class="m">A</span> 对称、<span class="m">C</span> 反对称，求 <span class="m">C</span>」，答案就是 <span class="m">(N − N<sup>T</sup>)/2</span>，逐个元素算即可。</p>
 <div class="warn"><b>别把 <span class="m">(AB)<sup>T</sup></span> 写成 <span class="m">A<sup>T</sup>B<sup>T</sup></span></b>这是阅卷里最高频的低级错误之一。同理 <span class="m">(ABC)<sup>T</sup> = C<sup>T</sup>B<sup>T</sup>A<sup>T</sup></span>，整个顺序反过来。</div>`
       },
       {
@@ -53,7 +79,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
   <li>用对角化 <span class="m">A<sup>k</sup> = PΛ<sup>k</sup>P<sup>−1</sup></span>（第 6 章）。</li>
 </ul>
 <div class="note"><b>矩阵多项式</b>若 <span class="m">f(x) = a<sub>0</sub> + a<sub>1</sub>x + … + a<sub>m</sub>x<sup>m</sup></span>，则 <span class="m">f(A) = a<sub>0</sub>E + a<sub>1</sub>A + … + a<sub>m</sub>A<sup>m</sup></span>。常数项必须乘 <span class="m">E</span>，不能直接写数字。</div>
-<div class="warn"><b>先看能不能交换</b><span class="m">(A+B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup></span> 只在 <span class="m">AB = BA</span> 时成立。题目没说可交换就展开成 <span class="m">A<sup>2</sup>+AB+BA+B<sup>2</sup></span>，这是 2019–2020 卷选择题的陷阱。</div>`
+<div class="warn"><b>先看能不能交换</b><span class="m">(A+B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup></span> 只在 <span class="m">AB = BA</span> 时成立。题目没说可交换就展开成 <span class="m">A<sup>2</sup>+AB+BA+B<sup>2</sup></span>，这是 <a class="qref"><span class="qref-y">2019–2020</span> 卷</a>选择题的陷阱。</div>`
       },
       {
         id: '2-3',
@@ -70,7 +96,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
   <tbody>
     <tr><td><span class="m">A<sup>−1</sup> = <span class="frac"><span class="num">A<sup>*</sup></span><span class="den">|A|</span></span></span></td><td>求逆的第一种方法（二阶最快：主对调、副变号、除以行列式）</td></tr>
     <tr><td><span class="m">|A<sup>*</sup>| = |A|<sup>n−1</sup></span></td><td>由 <span class="m">|A<sup>*</sup>A| = ||A|E|</span> 两边取行列式推出</td></tr>
-    <tr><td><span class="m">(A<sup>*</sup>)<sup>*</sup> = |A|<sup>n−2</sup>A</span></td><td>2018–2019 卷证明题原题</td></tr>
+    <tr><td><span class="m">(A<sup>*</sup>)<sup>*</sup> = |A|<sup>n−2</sup>A</span></td><td><a class="qref"><span class="qref-y">2018–2019</span> 卷</a>证明题原题</td></tr>
     <tr><td><span class="m">(A<sup>*</sup>)<sup>−1</sup> = (A<sup>−1</sup>)<sup>*</sup> = <span class="frac"><span class="num">A</span><span class="den">|A|</span></span></span></td><td>三个量互相换算</td></tr>
     <tr><td><span class="m">(kA)<sup>*</sup> = k<sup>n−1</sup>A<sup>*</sup></span></td><td>注意是 <span class="m">n−1</span> 次方，不是 <span class="m">k</span></td></tr>
     <tr><td><span class="m">(AB)<sup>*</sup> = B<sup>*</sup>A<sup>*</sup></span></td><td>顺序颠倒</td></tr>

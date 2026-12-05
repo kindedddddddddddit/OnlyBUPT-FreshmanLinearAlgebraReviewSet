@@ -6,7 +6,29 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     title: '二次型',
     summary: '内积与正交化、实对称矩阵的对角化、二次型的标准形、惯性定理与正定性。',
     exam: '二次型的矩阵与标准形 18/21，正交对角化 15/21，施密特正交化 7/21',
-    intro: '这是全书方法最固定的一章：<b>写矩阵 → 求特征值 → 求特征向量 → 正交单位化 → 写出标准形</b>。18/21 的频率说明它是必考大题，练熟流水线就能拿满。',
+    intro: `<div class="hook">
+<p class="hook-q"><span class="hook-tag">从哪来</span>把二次曲线 <span class="m">ax<sup>2</sup> + bxy + cy<sup>2</sup> = 1</span> 画出来，会发现它是个<b>歪着的</b>椭圆（或双曲线）。歪，是因为有 <span class="m">xy</span> 这一项——两个坐标轴被"混"在一起了。想看清它到底是椭圆还是双曲线、长短轴多长，就得把坐标系转到跟它对齐。</p>
+<figure class="fig">
+<svg viewBox="0 0 400 220" role="img" aria-label="含 xy 项的二次曲线经过旋转变成标准形">
+<g transform="translate(100,110)">
+<line class="ax" x1="-82" y1="0" x2="82" y2="0"/><line class="ax" x1="0" y1="-86" x2="0" y2="86"/>
+<ellipse class="ink" cx="0" cy="0" rx="62" ry="26" transform="rotate(-30)"/>
+<line class="warn" x1="-54" y1="31" x2="54" y2="-31"/><line class="warn" x1="-31" y1="-54" x2="31" y2="54"/>
+<text class="lbl" x="-78" y="-62">有 xy 项</text>
+</g>
+<text class="lbl" x="188" y="114">正交变换 →</text>
+<g transform="translate(305,110)">
+<line class="ax" x1="-82" y1="0" x2="82" y2="0"/><line class="ax" x1="0" y1="-86" x2="0" y2="86"/>
+<ellipse class="acc" cx="0" cy="0" rx="62" ry="26"/>
+<line class="acc" x1="-62" y1="0" x2="62" y2="0" stroke-dasharray="3 3"/><line class="acc" x1="0" y1="-26" x2="0" y2="26" stroke-dasharray="3 3"/>
+<text class="lbl-ink" x="64" y="4">a</text><text class="lbl-ink" x="4" y="-30">b</text>
+<text class="lbl" x="-60" y="-62">λ₁y₁² + λ₂y₂² = 1</text>
+</g>
+</svg>
+<figcaption>旋转坐标轴（正交变换）后，<span class="m">xy</span> 项消失，方程变成 <span class="m">λ<sub>1</sub>y<sub>1</sub><sup>2</sup> + λ<sub>2</sub>y<sub>2</sub><sup>2</sup> = 1</span>。两个系数 <span class="m">λ<sub>1</sub>, λ<sub>2</sub></span> 就是二次型矩阵的特征值——正负号决定是椭圆（同号）还是双曲线（异号），大小决定轴长。这就是<b>惯性定理</b>：不管怎么变换，正系数的个数（正惯性指数）永远不变。</figcaption>
+</figure>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>化二次型为标准形 = 把歪掉的图形「转正」，看清它是什么。</b>正惯性指数 <span class="m">p</span> 是正特征值的个数，负惯性指数 <span class="m">q</span> 是负的个数。<span class="m">p = n</span> 时图形是封闭的（正定，像椭球），<span class="m">q &gt; 0</span> 时一定有开口方向（不定，像马鞍面）。这一章 18/21 的考频，考的就是这条流水线：写矩阵 → 求特征值 → 正交单位化 → 写标准形。</p>
+</div>`,
     topics: [
       {
         id: '7-1',

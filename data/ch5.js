@@ -78,7 +78,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <p>若 <span class="m">f(a) ≠ 0</span> 则 <span class="m">r(A) &lt; r(\bar{A})</span>，无解；若 <span class="m">f(a) = 0</span> 则继续看非零行数 <span class="m">r</span> 与 <span class="m">n</span> 的关系。</p>
 <div class="warn"><b>不要用含参的式子做除数</b>行变换时若要用 <span class="m">a−1</span> 去除某一行，必须先声明 <span class="m">a ≠ 1</span>，再单独讨论 <span class="m">a = 1</span>。直接除会漏掉一整种情况，这是含参大题最常见的扣分点。</div>
 <h4>「无解」条件的另一条用法</h4>
-<p>2025–2026 卷的题：已知 <span class="m">Ax = β</span> 无解，求 <span class="m">a</span>，再求 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 的通解。要点是：<span class="m">Ax=β</span> 无解 ⟹ <span class="m">r(A) &lt; r(A|β)</span>；而 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 是<strong>法方程</strong>，它一定有解（最小二乘意义），且解集是 <span class="m">Ax=β</span> 的最小二乘解全体。此时 <span class="m">r(A<sup>T</sup>A) = r(A)</span>，自由度为 <span class="m">n − r(A)</span>。</p>
+<p><a class="qref"><span class="qref-y">2025–2026</span> 卷</a>的题：已知 <span class="m">Ax = β</span> 无解，求 <span class="m">a</span>，再求 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 的通解。要点是：<span class="m">Ax=β</span> 无解 ⟹ <span class="m">r(A) &lt; r(A|β)</span>；而 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 是<strong>法方程</strong>，它一定有解（最小二乘意义），且解集是 <span class="m">Ax=β</span> 的最小二乘解全体。此时 <span class="m">r(A<sup>T</sup>A) = r(A)</span>，自由度为 <span class="m">n − r(A)</span>。</p>
 <div class="tip"><b>检查答案的三个动作</b>① 把通解代回原方程验算一行；② 数一数任意常数的个数是否等于 <span class="m">n−r</span>；③ 确认特解不是零向量（除非 <span class="m">b=0</span>）。三步都过，基本不会错。</div>`
       }
     ]

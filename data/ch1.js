@@ -6,7 +6,27 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     title: '行列式',
     summary: '从二三阶的硬算，到 n 阶的性质化简、按行展开、特殊结构与克拉默法则。',
     exam: '21 套期末卷中 21 套出现，特殊结构与含参行列式 15/21',
-    intro: '这一章是整门课的计算底座：后面求逆矩阵、判可逆、算特征多项式、判正定，全都要回到行列式。期末在这一章的固定考法是「给一个含参或特殊结构的行列式，让你算出来或解方程」。',
+    intro: `<div class="hook">
+<p class="hook-q"><span class="hook-tag">从哪来</span>解二元一次方程组 <span class="m">a<sub>11</sub>x<sub>1</sub> + a<sub>12</sub>x<sub>2</sub> = b<sub>1</sub></span>，<span class="m">a<sub>21</sub>x<sub>1</sub> + a<sub>22</sub>x<sub>2</sub> = b<sub>2</sub></span>。两式消元，得到</p>
+<div class="formula"><span class="m">x<sub>1</sub> = <span class="frac"><span class="num">b<sub>1</sub>a<sub>22</sub> − a<sub>12</sub>b<sub>2</sub></span><span class="den">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>a<sub>21</sub></span></span>,　x<sub>2</sub> = <span class="frac"><span class="num">a<sub>11</sub>b<sub>2</sub> − b<sub>1</sub>a<sub>21</sub></span><span class="den">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>a<sub>21</sub></span></span></span></div>
+<p>分母一模一样，分子只是把某一列换成了常数项。这个结构出现得太频繁，写起来又长又容易错，于是干脆给它一个记号：一对竖线，四个数一围，交叉相乘相减。</p>
+<figure class="fig">
+<svg viewBox="0 0 380 250" role="img" aria-label="二阶行列式等于两向量张成的平行四边形面积">
+<line class="grid" x1="40" y1="40" x2="40" y2="215"/><line class="grid" x1="40" y1="215" x2="330" y2="215"/>
+<line class="ax" x1="30" y1="215" x2="345" y2="215"/><line class="ax" x1="40" y1="230" x2="40" y2="30"/>
+<polygon class="acc-fill" points="40,215 160,175 220,95 100,135"/>
+<line class="acc" x1="40" y1="215" x2="160" y2="175"/><line class="acc" x1="40" y1="215" x2="100" y2="135"/>
+<line class="ink" x1="160" y1="175" x2="220" y2="95" stroke-dasharray="4 3"/>
+<line class="ink" x1="100" y1="135" x2="220" y2="95" stroke-dasharray="4 3"/>
+<circle class="dot" cx="40" cy="215" r="3"/>
+<text class="lbl-ink" x="166" y="172">a</text><text class="lbl-ink" x="96" y="128">b</text>
+<text class="lbl" x="248" y="58">面积 = |ad − bc|</text>
+<text class="lbl" x="292" y="232">x</text><text class="lbl" x="20" y="44">y</text>
+</svg>
+<figcaption>二阶行列式 <span class="m">|ad − bc|</span> 就是以 <span class="m">(a,c)</span> 与 <span class="m">(b,d)</span> 为邻边的平行四边形的面积；符号则记录两个向量的「左右手关系」——逆时针为正，顺时针为负。三阶行列式同理，是三个向量张成的平行六面体体积。</figcaption>
+</figure>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>行列式 = 带符号的「体积」</b>。这一句话能解释后面几乎所有性质：交换两行变号（镜像翻转）、某行乘 <span class="m">k</span> 则行列式乘 <span class="m">k</span>（一个方向拉长 <span class="m">k</span> 倍）、两行成比例则为 0（体积被压扁）。期末在这一章的固定考法是「给一个含参或特殊结构的行列式，算出来或解方程」，而化简全靠这些性质。</p>
+</div>`,
     topics: [
       {
         id: '1-1',
@@ -44,7 +64,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <p>从左往右，对每个数数「它右边比它小的有几个」，累加即可。</p>
 <div class="formula left"><span class="m">τ(4,3,1,2) = 3 + 2 + 0 + 0 = 5</span>，奇排列，对应项取负号。</div>
 <div class="note"><b>两个等价写法</b>符号也可以写成 <span class="m">(−1)<sup>τ(i<sub>1</sub>…i<sub>n</sub>) + τ(j<sub>1</sub>…j<sub>n</sub>)</sup></span>：行标和列标都乱序时，把两个逆序数都算上。做题时固定按行标自然序、只算列标逆序数，最不容易错。</div>
-<div class="warn"><b>典型题</b>「<span class="m">D</span> 中含有因子 <span class="m">a<sub>14</sub>a<sub>42</sub></span> 的正项是哪个？」——先把剩下的行（第 2、3 行）和列（第 1、3 列）配对：只有 <span class="m">a<sub>14</sub>a<sub>21</sub>a<sub>33</sub>a<sub>42</sub></span> 与 <span class="m">a<sub>14</sub>a<sub>23</sub>a<sub>31</sub>a<sub>42</sub></span> 两种可能，再分别算列排列 <span class="m">(4,1,3,2)</span> 与 <span class="m">(4,3,1,2)</span> 的逆序数定符号。这是 2013–2014 卷的原题，考的就是「不重不漏地配完所有行列」。</div>`
+<div class="warn"><b>典型题</b>「<span class="m">D</span> 中含有因子 <span class="m">a<sub>14</sub>a<sub>42</sub></span> 的正项是哪个？」——先把剩下的行（第 2、3 行）和列（第 1、3 列）配对：只有 <span class="m">a<sub>14</sub>a<sub>21</sub>a<sub>33</sub>a<sub>42</sub></span> 与 <span class="m">a<sub>14</sub>a<sub>23</sub>a<sub>31</sub>a<sub>42</sub></span> 两种可能，再分别算列排列 <span class="m">(4,1,3,2)</span> 与 <span class="m">(4,3,1,2)</span> 的逆序数定符号。这是 <a class="qref" href="#ex-2"><span class="qref-y">2013–2014</span> 卷 一、1</a> 的原题，考的就是「不重不漏地配完所有行列」。</div>`
       },
       {
         id: '1-3',
@@ -75,7 +95,8 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <h4>列线性性的经典用法</h4>
 <p>若 <span class="m">A = (α, β<sub>1</sub>, β<sub>2</sub>, β<sub>3</sub>)</span>、<span class="m">B = (γ, β<sub>1</sub>, β<sub>2</sub>, β<sub>3</sub>)</span>，则</p>
 <div class="formula left"><span class="m">|A + B| = |α + γ, 2β<sub>1</sub>, 2β<sub>2</sub>, 2β<sub>3</sub>| = 2<sup>3</sup>(|A| + |B|)</span></div>
-<p>后三列各提出一个 2，再把第一列拆开。这类「已知 <span class="m">|A|, |B|</span> 求 <span class="m">|A+B|</span>」的题，2020–2021、2010–2011、2008–2009 三套卷都考过，做法完全一样：<strong>先按列拆，再把成比例的项判 0</strong>。</p>`
+<p>后三列各提出一个 2，再把第一列拆开。这类「已知 <span class="m">|A|, |B|</span> 求 <span class="m">|A+B|</span>」的题，三套卷都考过，做法完全一样：<strong>先按列拆，再把成比例的项判 0</strong>。</p>
+<p><a class="qref" href="#ex-3"><span class="qref-y">2020–2021</span> 卷 一、4</a>　<a class="qref" href="#ex-51"><span class="qref-y">2010–2011</span> 卷 B 一、1</a>　<a class="qref" href="#ex-53"><span class="qref-y">2008–2009</span> 卷 A 一、4</a></p>`
       },
       {
         id: '1-4',
@@ -92,7 +113,8 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <p>用第 <span class="m">j</span> 行的元素去乘第 <span class="m">i</span> 行的代数余子式（<span class="m">i ≠ j</span>），结果恒为 0：</p>
 <div class="formula"><span class="m">a<sub>j1</sub>A<sub>i1</sub> + a<sub>j2</sub>A<sub>i2</sub> + … + a<sub>jn</sub>A<sub>in</sub> = 0 (i ≠ j)</span></div>
 <div class="note"><b>「求代数余子式之和」的通法</b>要求 <span class="m">A<sub>21</sub> + A<sub>22</sub> + A<sub>23</sub> + A<sub>24</sub></span>，就把原行列式第 2 行整行换成 <span class="m">(1,1,1,1)</span> 再算行列式——因为代数余子式与该行元素无关。要求 <span class="m">A<sub>21</sub> + 2A<sub>22</sub></span>，就换成 <span class="m">(1,2,0,0)</span>。这一步能把「算四个三阶行列式」变成「算一个四阶行列式」。</div>
-<div class="warn"><b>符号是最大的坑</b><span class="m">A<sub>ij</sub></span> 前面有 <span class="m">(−1)<sup>i+j</sup></span>，而 <span class="m">M<sub>ij</sub></span> 没有。题目一旦写「余子式」而不是「代数余子式」，符号就要自己补。2014–2015 卷就专门考了「第三行各元素的<strong>余子式</strong>依次为 5, −3, a, −1，求 a」——必须先把余子式乘上 <span class="m">(−1)<sup>3+j</sup></span> 变成代数余子式，再用异乘变零。</div>
+<div class="warn"><b>符号是最大的坑</b><span class="m">A<sub>ij</sub></span> 前面有 <span class="m">(−1)<sup>i+j</sup></span>，而 <span class="m">M<sub>ij</sub></span> 没有。题目一旦写「余子式」而不是「代数余子式」，符号就要自己补。
+<a class="qcard" href="#ex-67"><span class="qcard-k">真题</span><span class="qcard-h"><span class="qref-y">2014–2015</span> 学年 B 卷一、1</span><span class="qcard-t">第三行各元素的余子式依次为 <span class="m">5, −3, a, −1</span>，求 <span class="m">a</span>——必须先把余子式乘上 <span class="m">(−1)<sup>3+j</sup></span> 变成代数余子式，再用异乘变零。</span></a></div>
 <div class="tip"><b>展开前先看零</b>哪一行（列）的 0 最多就沿哪一行展开；如果 0 不够多，先用倍加造 0。这是所有行列式计算题的共同第一步。</div>`
       },
       {

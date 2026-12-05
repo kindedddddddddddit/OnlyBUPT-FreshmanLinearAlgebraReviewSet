@@ -267,8 +267,8 @@
       return `
         <a class="chapter-card" href="#x-${ch.id}">
           <div class="cc-top"><span class="cc-no">${esc(ch.no)}</span><h3>${esc(ch.title)}</h3></div>
-          <p>${real ? `含 ${real} 道历年真题` : '课件与教材典型题'}</p>
-          <span class="cc-foot">${list.length} 道例题</span>
+          <p>${real ? `历年真题 ${real} 道，标明年份、卷别与题号` : '课件与教材典型题'}</p>
+          <span class="cc-foot">${ch.topics.length} 个考点 · 共 ${list.length} 道</span>
         </a>`;
     }).join('');
 

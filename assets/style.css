@@ -656,3 +656,115 @@ dialog::backdrop { background: rgba(6, 20, 28, .55); }
   .layout { display: block; }
   body { background: #fff; }
 }
+
+/* ============================================================
+   章首「引入」与数形结合图示
+   ============================================================ */
+.hook {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--primary);
+  background: var(--panel-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.hook p { margin: 0 0 10px; }
+.hook p:last-child { margin-bottom: 0; }
+.hook-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 3px;
+  vertical-align: 1px;
+}
+.hook-q { color: var(--ink); }
+.hook-a {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink-strong);
+}
+.fig {
+  margin: 16px 0;
+  padding: 14px 10px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.fig svg { display: block; margin: 0 auto; width: 100%; max-width: 430px; height: auto; }
+.fig figcaption {
+  margin-top: 10px;
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+/* 图示内的语义色，跟随主题 */
+.fig .ax { stroke: var(--line); stroke-width: 1.2; }
+.fig .grid { stroke: var(--line-soft); stroke-width: 1; }
+.fig .ink { stroke: var(--ink); fill: none; stroke-width: 1.8; }
+.fig .acc { stroke: var(--primary); fill: none; stroke-width: 2; }
+.fig .acc-fill { fill: var(--primary); opacity: .16; stroke: none; }
+.fig .warn { stroke: var(--selection); fill: none; stroke-width: 2; }
+.fig .warn-fill { fill: var(--selection); opacity: .22; stroke: none; }
+.fig .lbl { fill: var(--muted); font-size: 11px; font-family: var(--font-math); }
+.fig .lbl-ink { fill: var(--ink); font-size: 12px; font-family: var(--font-math); }
+.fig .dot { fill: var(--primary); }
+.fig .dot-w { fill: var(--selection); }
+
+/* ============================================================
+   真题引用：正文提到具体题目时统一用 .qref / .qcard
+   —— 规则：必须带「年份 + 卷别 + 题号」，能链到例题库就链
+   ============================================================ */
+.qref {
+  display: inline;
+  padding: 0 5px;
+  font-size: .88em;
+  font-weight: 600;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+a.qref:hover { background: var(--panel-active); border-color: var(--primary); }
+.qref-y { font-variant-numeric: tabular-nums; }
+
+.qcard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 14px 0;
+  padding: 10px 13px;
+  border-left: 3px solid var(--selection);
+  background: var(--paper-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+a.qcard:hover { background: var(--warn-bg); }
+.qcard-k {
+  grid-row: span 2;
+  align-self: start;
+  padding: 1px 6px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.qcard-h { font-size: .84rem; font-weight: 700; color: var(--ink-strong); }
+.qcard-h .qref-y { font-variant-numeric: tabular-nums; }
+.qcard-t { font-size: .88rem; color: var(--muted); }
+.qcard-go { font-size: .78rem; color: var(--primary); font-weight: 600; }
