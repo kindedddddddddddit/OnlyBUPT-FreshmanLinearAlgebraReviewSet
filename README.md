@@ -1,3 +1,11 @@
+> **注意：本仓库已合并，不再更新。**
+>
+> 后续更新与在线阅读 → **[线性代数与几何](https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/)** ｜ [合集入口](https://kindedddddddddddit.github.io/kindedit-bupt-learning/)
+>
+> 代码迁至 [kindedit-bupt-learning](https://github.com/kindedddddddddddit/kindedit-bupt-learning) 的 `linear-algebra` 分支，本仓库内容停留在归档时的快照，仍可 clone 查看。
+
+---
+
 # 线代复习簿 · 线性代数与几何
 
 一份面向 **BUPT** 大一《线性代数与几何》期末复习的静态站点：把一学期的课件拆成 9 章 39 个能单独消化的考点，每个考点配讲解、例题、易错点与自测题。**支持浅色 / 深色主题切换。**
